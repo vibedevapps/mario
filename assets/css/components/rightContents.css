@@ -1,0 +1,984 @@
+/* =========================================
+    right contents
+   ========================================= */
+.cont-right-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.cont-right-inner::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+    user box
+   ========================================= */
+.login .before-login {
+    display: none;
+}
+
+.user-box-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.user-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.user-box-cont {
+    background: var(--surface-container-lowest);
+    padding: 8px 16px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+
+.user-box-cont.row-cont {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-box-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.user-box-title em {
+    display: inline-block;
+    color: var(--color-primary);
+    margin-left: 4px;
+    padding-top: 2px;
+}
+
+.user-btn {
+    display: flex;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    cursor: pointer;
+    line-height: 36px;
+    fill: var(--on-surface-color);
+    letter-spacing: -1px;
+}
+
+.user-btn.del {
+    font-size: var(--font-size-12);
+    text-decoration: none;
+}
+
+.user-btn .icon-trashcasn {
+    margin-top: 13px;
+    margin-right: 4px;
+}
+.bet-slip-folder {
+    position: absolute;
+    left:0;
+    top:0;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    width: 100%;
+    overflow: hidden;
+    opacity: 1;
+    /* transform: translateX(0);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out; */
+}
+/* .bet-slip-folder.hide{
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out, max-height 0s ease-out 0.3s, margin-top 0s ease-out 0.3s;
+} */
+
+.bet-slip-folder-empty {
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    /* opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s ease-out; */
+}
+
+.bet-slip-folder.hide .bet-slip-folder-empty {
+    min-height: 0;
+    padding: 0;
+}
+
+/* =========================================
+    user name box
+   ========================================= */
+.user-name-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.user-name-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-bold);
+}
+
+.user-level-emblem {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.user-level-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.user-message-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--on-surface-color);
+    fill: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+
+.user-message-btn em {
+    font-style: normal;
+    color: var(--on-point-color);
+}
+
+/* =========================================
+    user amount box
+   ========================================= */
+.user-amount-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 0;
+    background: var(--surface-container-lowest);
+}
+
+.user-amount-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+}
+
+.user-amount-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+
+.user-amount-value {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+}
+
+.user-amount-item:first-child .user-amount-value {
+    color: var(--color-primary);
+}
+
+.user-amount-item:nth-child(2) .user-amount-value {
+    color: var(--color-secondary);
+}
+
+.user-amount-exchange-btn {
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    fill: var(--on-surface-color);
+}
+
+/* =========================================
+    user button row
+   ========================================= */
+.user-button-row {
+    display: flex;
+    gap: 1px;
+}
+
+.user-button {
+    flex: 1 1 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px;
+    background: var(--surface-container-lowest);
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    fill: var(--on-surface-color);
+    font-weight: var(--font-weight-medium);
+    border: 0;
+    cursor: pointer;
+}
+
+.user-button:last-child {
+    position: relative;
+}
+
+.user-badge {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffd700;
+    color: var(--color-black);
+    font-size: var(--font-size-10);
+    font-weight: var(--font-weight-bold);
+    border-radius: 9px;
+    padding: 0 4px;
+}
+
+/* =========================================
+    notification layer
+   ========================================= */
+.notification-layer {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    width: 320px;
+    background: var(--surface-container);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    max-height: 500px;
+    overflow: hidden;
+}
+
+.user-button:last-child:focus-within .notification-layer,
+.notification-layer.active {
+    display: block;
+}
+
+.notification-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notification-title {
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-bold);
+    color: var(--on-surface-color);
+}
+
+.notification-title-buttons {
+    display: flex;
+}
+
+.notification-btn {
+    padding: 12px 12px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    cursor: pointer;
+}
+
+.notification-scroll-area {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.notification-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.notification-scroll-area::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.notification-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.notification-item:last-child {
+    border-bottom: 0;
+}
+
+.notification-title-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.notification-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.notification-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    display: block;
+}
+
+.notification-text {
+    flex: 1 1 auto;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.notification-time {
+    font-size: var(--font-size-12);
+    color: var(--on-surface-variant);
+    flex-shrink: 0;
+    width: 60px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.notification-more-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--surface-container-lowest);
+    border: 0;
+    border-radius: 0 0 8px 8px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    cursor: pointer;
+}
+
+/* =========================================
+    베팅금액
+   ========================================= */
+.bet-slip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: var(--surface-container-lowest);
+    margin-top: -8px;
+}
+
+.bet-amount-input {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    background: var(--surface-container-high);
+    padding: 10px 16px;
+}
+
+.bet-amount-label {
+    width: 60px;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    color: var(--on-surface-variant);
+}
+
+.bet-amount-input-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px;
+    width: calc(100% - 60px - 20px);
+}
+
+.bet-amount-input-box input {
+    background: transparent;
+    border: 0;
+    color: var(--color-primary);
+    font-size: var(--font-size-16);
+    outline: none;
+    text-align: right;
+    width: calc(100% - 14px);
+}
+
+.bet-amount-unit {
+    display: inline-block;
+    width: 14px;
+    font-size: var(--font-size-14);
+    color: var(--color-primary);
+}
+
+.bet-amount-clear-btn {
+    width: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    fill: var(--on-surface-variant);
+}
+
+.bet-amount-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+}
+
+.bet-amount-btn {
+    padding: 8px 10px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+}
+
+.bet-amount-btn:hover {
+    background: var(--color-primary);
+    color: var(--on-primary-container-color);
+    font-weight: var(--font-weight-bold);
+}
+
+.bet-slip-buttons {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+}
+
+.bet-slip-icon-btn {
+    width: 50px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-container-high);
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    fill: var(--on-surface-color);
+}
+
+.bet-slip-icon-btn:hover {
+    background: var(--surface-container-high);
+}
+
+.bet-slip-submit-btn {
+    flex: 1 1 0%;
+    padding: 13px 16px;
+    background: var(--primary-container);
+    color: var(--on-primary-container-color);
+    font-size: var(--font-size-14);
+    cursor: pointer;
+    letter-spacing: -1px;
+    height: 46px;
+}
+
+.bet-slip-submit-btn:hover {
+    background: var(--color-primary);
+}
+
+.bet-slip-submit-btn.disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.bet-slip-submit-btn.bet {
+    padding: 4px 16px 0;
+}
+
+.bet-slip-submit-btn .btn-txt {
+    font-size: var(--font-size-12);
+    line-height: 1;
+}
+/* =========================================
+    bet bonus
+   ========================================= */
+.bet-bonus {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 2px solid var(--color-secondary);
+    margin-top: -8px;
+}
+
+.bet-bonus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+}
+
+.bet-bonus-title {
+    color: var(--color-white);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-medium);
+    margin: 0;
+    padding: 12px 12px 0;
+}
+
+.bet-bonus-standard-odds {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 0 6px;
+    height: 19px;
+    line-height: 19px;
+    background: var(--color-secondary);
+    color: var(--color-black);
+    font-size: var(--font-size-10);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+.bet-bonus-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 12px 12px;
+}
+
+.bet-bonus-count-row {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    padding-top: 30px;
+}
+
+.bet-bonus-item {
+    position: relative;
+    flex: 1 1 0%;
+    max-width: 30px;
+    height: 3px;
+}
+
+.bet-bonus-item-with-odds {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bet-bonus-odds-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.bet-bonus-odds-value {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-10);
+    white-space: nowrap;
+}
+
+.bet-bonus-odds-arrow {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-8);
+    line-height: 1;
+}
+
+.bet-bonus-item-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-container-high);
+    border-radius: 2px;
+}
+
+/* 다폴더보너스 추가배당 색상 채우기 */
+.bet-bonus-item-with-odds .bet-bonus-item-fill {
+    background: var(--surface-container-high);
+}
+
+.bet-bonus-item.fillColor .bet-bonus-item-fill {
+    background: var(--color-secondary);
+}
+
+.bet-bonus-item.fillColor .bet-bonus-odds-value {
+    color: var(--color-secondary);
+}
+
+.bet-bonus-item.fillColor .bet-bonus-odds-arrow {
+    color: var(--color-secondary);
+}
+
+/* =========================================
+    right bottom banners
+   ========================================= */
+.right-bottom-banners {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface-container-lowest);
+}
+
+.right-bottom-banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+/* =========================================
+    베팅카드
+   ========================================= */
+.user-bet-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 96px;
+}
+
+.bet-slip-item {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform-origin: center bottom;
+    border: 2px solid var(--secondary);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+    max-height: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out, visibility 0.3s ease-out, max-height 0.3s ease-out, padding 0.3s ease-out, margin 0.3s ease-out, border-width 0.3s ease-out;
+}
+
+.bet-slip-item.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    max-height: 500px;
+    border-width: 2px;
+}
+
+.bet-slip-close {
+    fill: var(--on-surface-variant);
+    background: var(--surface-container-high);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    width: 36px;
+}
+
+.bet-slip-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 0px;
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--surface-container);
+    padding: 8px 12px;
+}
+
+.bet-slip-title {
+    display: flex;
+    height: 23px;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-bold);
+    align-self: stretch;
+}
+
+.bet-slip-description {
+    display: flex;
+    height: 21px;
+    justify-content: space-between;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    align-self: stretch;
+    align-items: center;
+    line-height: 15px;
+}
+
+.bet-slip-icon {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    fill: var(--on-surface-variant);
+}
+
+.bet-slip-icon .icon-live {
+    width: 12px;
+    height: 12px;
+    fill: var(--on-point-color);
+}
+
+.bet-slip-match {
+    min-height: 21px;
+    display: flex;
+    align-items: center;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    line-height: 18px;
+    align-self: stretch;
+}
+
+.bet-slip-closed {
+    background: rgba(0, 0, 0, 0.8);
+    fill: var(--on-surface-variant);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-bold);
+    padding: 8px 12px;
+}
+
+.bet-slip-change {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.bet-change-title {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-14);
+}
+
+.bet-change-button {
+    background: var(--primary-container);
+    color: var(--on-primary-container-color);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-bold);
+    display: flex;
+    width: 100%;
+    height: 42px;
+    line-height: 42px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* =========================================
+    PC 전용 알림 영역
+   ========================================= */
+.user-box .notifc-scroll-area {
+    max-height: 300px;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--surface-container-lowest);
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
+}
+
+.user-box .notifc-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.user-box .notifc-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.user-box .notifc-scroll-area::-webkit-scrollbar-thumb {
+    background: var( --on-primary-container-color);
+    border-radius: 3px;
+    opacity: 0.5;
+}
+
+.user-box .notifc-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-box .notifc-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #000;
+    cursor: pointer;
+}
+.user-box .notifc-item.new {
+    background: var(--surface-container-high);
+}
+.user-box .notifc-item:last-child {
+    border-bottom: 0;
+}
+
+.user-box .notifc-title-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.user-box .notifc-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.user-box .notifc-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: var(--on-surface-variant);
+}
+.user-box .notifc-item.new .notifc-icon svg{
+    fill: var(--on-surface-color);
+}
+.user-box .notifc-item.new .notifc-icon:after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 6px;
+    height: 6px;
+    background: #ffd700;
+    border-radius: 50%;
+    display: block;
+}
+.user-box .notifc-item.new .notifc-text {
+    color: var(--on-surface-color);
+}
+
+.user-box .notifc-text {
+    flex: 1 1 auto;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.user-box .notifc-time {
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+    flex-shrink: 0;
+    width: 40px;
+    text-align: right;
+    white-space: nowrap;
+}
+.user-box .notifc-item.new .notifc-time {
+    color: var(--on-surface-color);
+}
+.user-box .notifc-title-buttons {
+    display: flex;
+    gap: 2px;
+}
+
+.noti-flow-cont .user-box-cont {
+    background: transparent;
+    padding: 8px 0 16px 4px;
+}
+.noti-flow-cont .user-box-title{
+    
+    font-size: var(--font-size-18);
+}

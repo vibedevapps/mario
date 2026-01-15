@@ -1,0 +1,240 @@
+/*
+
+컨테이너 스타일
+#wrap, .container 등 기본 레이아웃 컨테이너
+
+반응형 레이아웃
+
+미디어 쿼리 기반 레이아웃 조정
+
+*/
+
+#wrap {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+}
+.wrap_inner {
+    z-index: 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: 100%;
+    width: 100%;
+    overflow: hidden auto;
+    background: var(--body-bg);
+}
+.mobOnly {
+    display: none !important;
+}
+/* =========================================
+    contents
+   ========================================= */
+.dashboard-wrap {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 0%;
+    gap: 8px;
+    padding: 0 8px;
+    max-width: var(--site-max-width);
+    margin: 0 auto;
+}
+.dashboard-inner {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 0 auto;
+    gap: 8px;
+    padding:8px 0;
+}
+.dash-cont-inner {
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+@media all and (min-width: 768px) and (max-width: 1199px) {
+    .dashboard-inner {
+        gap: 12px;
+    }
+}
+
+@media screen and (max-width:767px) {
+    .mobOnly {
+        display: block;
+    }
+    .dashboard-wrap {
+        overflow: auto;
+        flex: none;
+        height: auto;
+        min-height: 100%;
+        padding-top: 90px;
+    }
+    .dashboard-wrap::-webkit-scrollbar {
+        display: none;
+    }
+    .dash-cont-inner::-webkit-scrollbar {
+        display: none;
+    }
+    .dashboard-inner {
+        flex-direction: column;
+        height: auto;
+        min-height: 100%;
+        padding: 10px 0 0;
+        gap: 16px;
+    }
+    .login .dashboard-wrap {
+        padding-top: 80px;
+    }
+}
+
+/* =========================================
+    left side bar
+   ========================================= */
+.cont-left {
+    overflow: hidden;
+    width: 300px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    gap: 16px;
+}
+
+@media all and (min-width: 768px) and (max-width: 1199px) {
+    .cont-left {
+        display: none;
+    }
+}
+
+@media all and (max-width:767px) {
+    .cont-left {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* =========================================
+    right side bar 
+   ========================================= */
+.cont-right {
+    overflow: hidden;
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: 100%;
+}
+
+@media all and (min-width: 768px) and (max-width: 1199px) {
+    .cont-right {
+        display: none;
+    }
+}
+
+@media all and (max-width:767px) {
+    .cont-right {
+        display: none;
+    }
+}
+
+/* =========================================
+    center contents
+   ========================================= */
+.cont-center {
+    overflow: hidden;
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 8px;
+}
+
+@media all and (min-width: 768px) and (max-width: 1199px) {
+    .cont-center {
+        flex: 1 1 0%;
+    }
+}
+
+@media all and (max-width:767px) {
+    .cont-center {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* =========================================
+    common page
+   ========================================= */
+
+.common-page-wrap {
+    padding: 8px 0 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.common-page-inner {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    padding-bottom: 50px;
+    background-color: var(--surface-container-lowest);
+    padding: 32px;
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+.common-page-inner::-webkit-scrollbar {
+    display: none;
+}
+.common-title {
+    position: relative;
+    height: 46px;
+    line-height: 46px;
+    font-size: var(--font-size-30);
+}
+.common-title .title-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 46px;
+    line-height: 46px;
+    padding: 0 16px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    border: 0;
+    cursor: pointer;
+    font-size: var(--font-size-14);
+}
+/* 모바일 (767px 이하) */
+@media all and (max-width: 767px) {
+    .commonPage .dashboard-inner {
+        gap: 0;
+    }
+    .common-page-inner {
+        padding: 16px;
+        gap: 16px;
+    }
+    .common-title {
+        font-size: var(--font-size-20);
+    }
+}

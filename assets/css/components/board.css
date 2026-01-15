@@ -1,0 +1,2186 @@
+/*
+
+    게시판 컴포넌트 스타일
+    회원게시판
+    공지사항
+    문의관련
+
+*/
+/* =========================================
+    board color
+   ========================================= */
+.complete {
+    color: var(--color-primary);
+}
+/* =========================================
+    board Icon
+   ========================================= */
+.list-user-level {
+    display: inline-block;
+    width: 19px;
+    height: 19px;
+    vertical-align: top;
+}
+.list-user-level img {
+    width: 100%;
+    height: 100%;
+}
+
+.icon-yt {
+    display: inline-block;
+    width: 19px;
+    height: 19px;
+    fill: var(--color-primary);
+}
+
+.icon-yt img {
+    width: 100%;
+    height: 100%;
+}
+/* =========================================
+    board
+   ========================================= */
+.board-popular-wrap{
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+}
+.board-popular-item{
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+.board-popular-item .title {
+    font-size: var(--font-size-18);
+}
+.board-popular-list-item {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.board-popular-list-item .list-button{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    font-size: var(--font-size-14);
+    background: var(--surface-container-high);
+}
+.list-title{
+    display: flex;
+    align-items: center;
+    flex: 1 1 0%;
+    min-width: 0;
+    gap: 8px;
+    overflow: hidden;
+}
+.list-title .icon {
+    margin-top: 4px;
+    vertical-align: top;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+.list-title .icon svg{
+    width: 100%;
+    height: 100%;
+}
+.list-title p{
+    flex: 1 1 0%;
+    min-width: 0;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--on-surface-color);
+    text-align: left;
+}
+.list-info{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    color: var(--on-surface-color);
+    flex-shrink: 0;
+    width: 87px;
+    min-width: 87px;
+}
+.list-info .list-user-level{
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+}
+.list-info .list-user{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60px;
+    flex: 0 0 60px;
+}
+
+.list-date{
+    color: var(--on-surface-variant);
+    flex-shrink: 0;
+    white-space: nowrap;
+    width: 80px;
+    text-align: right;
+}
+
+/* =========================================
+    board search filter
+   ========================================= */
+.board-filter{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 46px;
+}
+.filter-item{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+.filter-search-form{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+.filter-search-input{
+    position: relative;
+    display: block;
+    border: 1px solid var(--outline-color);
+    padding: 0 16px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+    background: var(--body-input-bg);
+}
+.filter-search-input input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0 25px 0 0;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+}
+.filter-search-input .inpClear{
+    right: 16px;
+    top: 11px;
+}
+.filter-search-button{
+    display: block;
+    background: var(--surface-container-high);
+    height: 100%;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+    fill: var(--on-surface-variant);
+    padding: 0 16px;
+    line-height: 46px;
+    text-align: center;
+}
+.filter-item .select{
+    width: 140px;
+    background: var(--body-input-bg);
+}
+.filter-search {
+    width: calc(100% - 140px);
+}
+.filter-item .form{
+    width: 140px;
+}
+.board-filter-button{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.board-filter-button.flex-end{
+    justify-content: flex-end;
+}
+.board-filter-button .filter-button{
+    height: 46px;
+    line-height: 46px;
+    padding: 0 16px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-color);
+    border: 0;
+    cursor: pointer;
+    font-size: var(--font-size-14);
+}
+.myMessage-filter .board-filter-button{
+    justify-content: flex-end;
+    gap: 16px;
+}
+.myMessage-filter-item{
+    font-size: var(--font-size-18);
+}
+.myMessage-filter .default-col{
+    justify-content: center;
+}
+/* =========================================
+    board list style
+   ========================================= */
+.board-list{
+    width: 100%;
+}
+.board-list table{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+}
+.board-list th{
+    height: 46px;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+    background: var(--surface-container);
+    vertical-align: middle;
+    text-align: center;
+    border-top: 1px solid var(--surface-container-lowest);
+}
+.board-list td {
+    height: 46px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    background: var(--surface-container-high);
+    vertical-align: middle;
+    text-align: center;
+    border-top: 1px solid var(--surface-container-lowest);
+    cursor: pointer;
+}
+.board-list td .icon{
+    display: inline-block;
+    vertical-align: top;
+    width: 18px;
+    height: 18px;
+    fill: var(--on-surface-color);
+}
+.board-list td .icon svg{
+    width: 100%;
+    height: 100%;
+}
+.board-list td.board-list-title{
+    text-align: left;
+    padding: 0 16px;
+}
+
+.board-list td.board-list-title .tt{
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 28px - 6px);
+}
+.board-list td .list-user-level {
+    vertical-align: top;
+    margin-top: -1px;
+    margin-right: 5px;
+}
+.board-list tfoot td{
+    background: transparent;
+}
+.btn-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 46px;
+    text-align: center;
+    transition: 0.2s linear;
+    background: var(--surface-container-high);
+    fill: var(--on-surface-variant);
+}
+.btn-delete:hover {
+    fill: var(--on-surface-color);
+}
+.board-list .rPoint{
+    color: var(--color-primary);
+}
+/* =========================================
+    board colgroup-3
+   ========================================= */
+.board-list.colgroup-3 th:nth-child(1),
+.board-list.colgroup-3 td:nth-child(1){
+    width: 8%;
+}
+.board-list.colgroup-3 th:nth-child(2),
+.board-list.colgroup-3 td:nth-child(2){
+    width: 13%;
+}
+.board-list.colgroup-3 th:nth-child(3){
+    width: auto;
+}
+.board-list.colgroup-3 td:nth-child(3){
+    width: 0;
+    min-width: 0;
+}
+/* =========================================
+    board colgroup-4
+   ========================================= */
+.board-list.colgroup-4 th:nth-child(1),
+.board-list.colgroup-4 td:nth-child(1){
+    width: 90px;
+}
+.board-list.colgroup-4 th:nth-child(2){
+    width: auto;
+}
+.board-list.colgroup-4 td:nth-child(2){
+    width: 0;
+    min-width: 0;
+}
+.board-list.colgroup-4 th:nth-child(3),
+.board-list.colgroup-4 td:nth-child(3){
+    width: 150px;
+}
+.board-list.colgroup-4 th:nth-child(4),
+.board-list.colgroup-4 td:nth-child(4){
+    width: 160px;
+}
+/* =========================================
+    board colgroup-5
+   ========================================= */
+.board-list.colgroup-5 th:nth-child(1),
+.board-list.colgroup-5 td:nth-child(1){
+    width: 200px;
+}
+.board-list.colgroup-5 th:nth-child(2),
+.board-list.colgroup-5 td:nth-child(2){
+    width: 100px;
+}
+.board-list.colgroup-5 th:nth-child(3){
+    width: auto;
+}
+.board-list.colgroup-5 td:nth-child(3){
+    width: 0;
+    min-width: 0;
+}
+.board-list.colgroup-5 th:nth-child(4),
+.board-list.colgroup-5 td:nth-child(4){
+    width: 100px;
+}
+.board-list.colgroup-5 th:nth-child(5),
+.board-list.colgroup-5 td:nth-child(5){
+    width: 100px;
+}
+/* =========================================
+    board colgroup-8
+   ========================================= */
+.board-list.colgroup-8 th:nth-child(1),
+.board-list.colgroup-8 td:nth-child(1){
+    width: 15%;
+}
+.board-list.colgroup-8 th:nth-child(2),
+.board-list.colgroup-8 td:nth-child(2){
+    width: 12%;
+}
+
+.board-list.colgroup-8 th:nth-child(3),
+.board-list.colgroup-8 td:nth-child(3){
+    width: 10%;
+}
+.board-list.colgroup-8 th:nth-child(4),
+.board-list.colgroup-8 td:nth-child(4){
+    width: 24%;
+}
+.board-list.colgroup-8 th:nth-child(5),
+.board-list.colgroup-8 td:nth-child(5){
+    width: 8%;
+}
+.board-list.colgroup-8 th:nth-child(6),
+.board-list.colgroup-8 td:nth-child(6){
+    width: 15%;
+}
+.board-list.colgroup-8 th:nth-child(7),
+.board-list.colgroup-8 td:nth-child(7){
+    width: 9%;
+}
+.board-list.colgroup-8 th:nth-child(8),
+.board-list.colgroup-8 td:nth-child(8){
+    width: 7%;
+}
+.deposit-table.board-list th,
+.deposit-table.board-list td {
+    padding: 0 4px;
+}
+.board-list td .delete-icon{
+    fill: var(--on-surface-variant);
+}
+.deposit-table.board-list td {
+    background: var(--surface-container);
+    border-width: 8px;
+}
+
+.board-list.withdraw-table.colgroup-5 th:nth-child(1),
+.board-list.withdraw-table.colgroup-5 td:nth-child(1){
+    width: 25%;
+}
+.board-list.withdraw-table.colgroup-5 th:nth-child(2),
+.board-list.withdraw-table.colgroup-5 td:nth-child(2){
+    width: 25%;
+}
+.board-list.withdraw-table.colgroup-5 th:nth-child(3),
+.board-list.withdraw-table.colgroup-5 td:nth-child(3){
+    width: 25%;
+}
+
+.board-list.withdraw-table.colgroup-5 th:nth-child(4),
+.board-list.withdraw-table.colgroup-5 td:nth-child(4){
+    width: 15%;
+}
+.board-list.withdraw-table.colgroup-5 th:nth-child(5),
+.board-list.withdraw-table.colgroup-5 td:nth-child(5){
+    width: 10%;
+}
+/* =========================================
+    board paginate
+   ========================================= */
+.board-pagination {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0;
+}
+.board-pagination-group {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+}
+.board-pagination-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 46px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.board-pagination-button:hover:not(:disabled) {
+    background: var(--surface-container);
+}
+.board-pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.board-pagination-button.active {
+    background: var(--color-primary);
+    color: var(--on-primary-container-color);
+    pointer-events: none;
+}
+.board-pagination-button svg {
+    fill: currentColor;
+}
+.board-pagination-first svg {
+    transform: rotate(180deg);
+}
+.board-pagination-prev svg {
+    transform: rotate(-90deg);
+}
+.board-pagination-next svg {
+    transform: rotate(90deg);
+}
+.board-pagination-last svg {
+    transform: rotate(0deg);
+}
+
+
+/* 중간 크기 데스크톱 */
+@media all and (min-width: 1200px) and (max-width: 1350px){
+    .board-popular-wrap {
+        flex-direction: column;
+    }
+    .filter-item .select {
+        width: 100px;
+    }
+    .filter-item .form{
+        width: 100px;
+    }
+    
+    .filter-search{
+        width: 100%;
+    }
+    .filter-search-form{
+        width: 100%;
+    }
+    .filter-search-input{
+        width: 100%;
+    }
+    .filter-search-button{
+        width: 70px;
+        padding: 0 8px;
+    }
+}
+
+/* 모바일 (767px 이하) */
+@media all and (max-width: 767px){
+    .board-popular-wrap {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .board-popular-item{
+        gap: 8px;
+    }
+    .board-filter{
+        height: auto;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .board-popular-list-item .list-button{
+        font-size: var(--font-size-12);
+    }
+    .list-info{
+        width: 77px;
+        min-width: 77px;
+    }
+    .list-info .list-user{
+        max-width: 50px;
+        flex: 0 0 50px;
+    }
+    .list-date{
+        width: 75px;
+        font-size: var(--font-size-12);
+    }
+    .filter-search-form {
+        width: 100%;
+        gap: 8px;
+    }
+    .filter-item {
+        width: 100%;
+        min-width: 0;
+    }
+    .filter-item:not(.second) .form {
+        width: 100px;
+        flex-shrink: 0;
+    }
+    .filter-item:not(.second) .form .select {
+        width: 100%;
+    }
+    .filter-item:not(.second) .filter-search {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .filter-search-form {
+        width: 100%;
+        gap: 8px;
+    }
+    .filter-search-input {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+    }
+    .filter-search-button {
+        width: 70px;
+        flex-shrink: 0;
+        padding: 0 8px;
+    }
+    .filter-item.second {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .filter-item.second .form {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .filter-item.second .form .select {
+        width: 100%;
+    }
+    .filter-item.second .filter-search-button {
+        width: 70px;
+        flex-shrink: 0;
+        padding: 0 8px;
+    }
+    .filter-search-input{
+        font-size: var(--font-size-12);
+    }
+    .filter-search-input input{
+        font-size: var(--font-size-12);
+    }
+    .form .select .select-box label {
+        font-size: var(--font-size-12);
+    }
+    .form .select .select-box .select {
+        font-size: var(--font-size-12);
+    }
+    .filter-search-button{
+        font-size: var(--font-size-12);
+    }
+    .board-list th{
+        font-size: var(--font-size-12);
+    }
+    .board-list td{
+        font-size: var(--font-size-12);
+    }
+    .board-list.colgroup-4 th:nth-child(1),
+    .board-list.colgroup-4 td:nth-child(1){
+        width: 10%;
+    }
+    .board-list.colgroup-4 th:nth-child(2){
+        width: auto;
+    }
+    .board-list.colgroup-4 td:nth-child(2){
+        width: 0;
+        min-width: 0;
+    }
+    .board-list.colgroup-4 th:nth-child(3),
+    .board-list.colgroup-4 td:nth-child(3){
+        width: 25%;
+    }
+    .board-list.colgroup-4 th:nth-child(4),
+    .board-list.colgroup-4 td:nth-child(4){
+        width: 25%;
+    }
+    .board-list.colgroup-5 th:nth-child(1),
+    .board-list.colgroup-5 td:nth-child(1){
+        width: 25%;
+    }
+    .board-list.colgroup-5 th:nth-child(2),
+    .board-list.colgroup-5 td:nth-child(2){
+        width: 15%;
+    }
+    .board-list.colgroup-5 th:nth-child(3){
+        width: auto;
+    }
+    .board-list.colgroup-5 td:nth-child(4){
+        width: 0;
+        min-width: 0;
+    }
+    .board-list.colgroup-5 th:nth-child(4),
+    .board-list.colgroup-5 td:nth-child(4){
+        width: 10%;
+    }
+    .board-list.colgroup-5 th:nth-child(5),
+    .board-list.colgroup-5 td:nth-child(5){
+        width: 10%;
+    }
+    .board-list td.board-list-title .icon{
+        margin-top: 0;
+    }
+    .board-popular-item .title{
+        font-size: var(--font-size-14);
+    }
+    .board-pagination-button{
+        width: 30px;
+        height: 30px;
+        font-size: var(--font-size-12);
+    }
+    .board-pagination-button svg{
+        width: 10px;
+        height: 10px;
+    }
+
+    .deposit-table.board-list th,
+    .deposit-table.board-list td {
+        padding: 8px 4px;
+        font-size: var(--font-size-12);
+        word-break: break-word;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.4;
+    }
+
+    .deposit-table.board-list th {
+        white-space: nowrap;
+    }
+
+    .deposit-table.board-list td {
+        min-width: 0;
+        max-width: none;
+    }
+
+    .deposit-table.board-list.colgroup-8 th,
+    .deposit-table.board-list.colgroup-8 td {
+        width: auto;
+        min-width: 0;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(1),
+    .deposit-table.board-list.colgroup-8 td:nth-child(1) {
+        width: 12%;
+        min-width: 60px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(2),
+    .deposit-table.board-list.colgroup-8 td:nth-child(2) {
+        width: 12%;
+        min-width: 70px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(3),
+    .deposit-table.board-list.colgroup-8 td:nth-child(3) {
+        width: 10%;
+        min-width: 50px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(4),
+    .deposit-table.board-list.colgroup-8 td:nth-child(4) {
+        width: 15%;
+        min-width: 80px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(5),
+    .deposit-table.board-list.colgroup-8 td:nth-child(5) {
+        width: 10%;
+        min-width: 50px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(6),
+    .deposit-table.board-list.colgroup-8 td:nth-child(6) {
+        width: 15%;
+        min-width: 70px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(7),
+    .deposit-table.board-list.colgroup-8 td:nth-child(7) {
+        width: 12%;
+        min-width: 60px;
+    }
+
+    .deposit-table.board-list.colgroup-8 th:nth-child(8),
+    .deposit-table.board-list.colgroup-8 td:nth-child(8) {
+        width: 14%;
+        min-width: 50px;
+    }
+}
+
+/* =========================================
+    popup : 게시판 슬라이드
+   ========================================= */
+.popup-board-detail-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.qnaWriteLayer .popup-board-detail-wrap{
+    display: flex;
+    flex-direction: column;
+}
+
+.qnaWriteLayer .popup-board-detail-wrap.qna-write-scroll{
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #0e0e0f transparent;
+}
+
+.qnaWriteLayer .popup-board-detail-wrap.qna-write-scroll::-webkit-scrollbar{
+    width: 4px;
+}
+
+.qnaWriteLayer .popup-board-detail-wrap.qna-write-scroll::-webkit-scrollbar-track{
+    background: transparent;
+}
+
+.qnaWriteLayer .popup-board-detail-wrap.qna-write-scroll::-webkit-scrollbar-thumb{
+    background: #0e0e0f;
+    border-radius: 2px;
+}
+
+.popup-board-content{
+    width: 100%;
+}
+
+.qnaWriteLayer .qna-write-scroll .popup-board-content{
+    width: 100%;
+}
+.popup-board-slide{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+.popup-board-nav{
+    z-index: 100;
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    fill: var(--on-surface-color);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.popup-board-nav button{
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.popup-board-nav.pbsPrev{
+    left: 32px;
+}
+.popup-board-nav.pbsNext{
+    right: 32px;
+}
+.popup-board-nav.disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.popup-board-nav.active{
+    opacity: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.popup-board-nav.disabled button{
+    cursor: not-allowed;
+}
+.popup-board-nav.active button{
+    cursor: pointer;
+}
+.popup-board-nav .icon{
+    width: 100%;
+    height: 100%;
+}
+.popup-board-slide-inner{
+    width: calc(100% - 40px - 40px);
+    position: relative;
+    overflow: hidden;
+}
+.pbs-slide-item{
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+.pbs-slide-item.active{
+    display: flex;
+}
+.pbs-slide-head{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    width: 100%;
+    height: 44px;
+    margin-bottom: 16px;
+}
+
+.pbs-slide-head .pbs-title{
+    height: 100%;
+    word-break: break-all;
+    font-size: var(--font-size-18);
+    color: var(--on-surface-color);
+}
+.pbs-slide-head .pbs-writer-info{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.pbs-slide-head .pbs-writer{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+
+}
+.pbs-slide-head .pbs-writer-info .list-user-level{
+    width: 19px;
+    height: 19px;
+}
+.pbs-slide-cont{
+    background: var(--surface-container);
+    padding: 16px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+.pbs-slide-cont img,
+.pbs-slide-cont svg,
+.pbs-slide-cont div {
+    width: 100%;
+    margin-bottom: 30px;
+}
+.pbs-textarea {
+    border: 1px solid var(--outline-color);
+    padding: 16px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    width: 100%;
+    background: transparent;
+    outline: none;
+}
+.pbs-slide-write{
+    margin-bottom: 32px;
+}
+.pbs-slide-item .button-area{
+    margin: 0;
+}
+.pbs-answer{
+    background: var(--surface-container);
+    padding: 16px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    line-height: 1.5;
+}
+
+/* 모바일 (767px 이하) */
+@media all and (max-width: 767px){
+    .popup-board-detail-wrap{
+        padding: 0;
+    }
+    .pbs-slide-head {
+        height: auto;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 0;
+    }
+    .pbs-slide-head .pbs-title{
+        width: 100%;
+        font-size: var(--font-size-16);
+    }
+    .pbs-slide-head .pbs-writer{
+        position: relative;
+        width: 100%;
+        height: 30px;
+    }
+    .btn-delete{
+        position: absolute;
+        right:0;
+        top: 0;
+        width: 30px;
+        height: 30px;
+    }
+    .pbs-slide-cont{
+        margin-bottom: 16px;
+    }
+    .popup-board-nav.pbsPrev{
+        left: 8px;
+    }
+    .popup-board-nav.pbsNext{
+        right: 8px;
+    }
+}
+
+/* =========================================
+    popup : 게시판 글쓰기
+   ========================================= */
+.qnaWriteLayer{
+    max-height: 90vh;
+}
+
+.qnaWriteLayer .popup-inner{
+    height: auto;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.qnaWriteLayer .body{
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(90vh - 156px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.qnaWriteLayer .body-inner{
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-write-wrap{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+.popup-write-wrap .form-title {
+    font-size: var(--font-size-18);
+    margin-bottom: 10px;
+}
+.popup-write-wrap .form .inpClear {
+    top: 12px;
+    right: 16px;
+}
+
+
+.common-editor{
+    min-height: 150px;
+}
+
+.common-editor .note-editor {
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+}
+
+.common-editor .note-toolbar {
+    background-color: transparent;
+    border: 1px solid var(--outline-color);
+    padding: 8px;
+}
+
+.common-editor .note-toolbar .note-btn {
+    background-color: transparent;
+    border-color: #333;
+    color: #fff;
+}
+
+.common-editor .note-toolbar .note-btn:hover {
+    background-color: #333;
+    border-color: #555;
+    color: #fff;
+}
+
+.common-editor .note-toolbar .note-btn.active {
+    background-color: #333;
+    border-color: #555;
+    color: var(--on-surface-color);
+}
+
+.common-editor .note-toolbar .note-btn-group > .note-btn {
+    border-color: #333;
+}
+
+.common-editor .note-toolbar .dropdown-toggle::after {
+    border-top-color: #fff;
+}
+
+.common-editor .note-toolbar .note-color-palette .note-color-row {
+    background-color: #1a1a1a;
+}
+
+.common-editor .note-editable {
+    padding: 16px;
+    min-height: 250px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: var(--font-size-14);
+    background-color:transparent;
+    color: var(--on-surface-color);
+    border: 1px solid var(--outline-color);
+    margin-top: -1px;
+}
+
+.common-editor .note-editable::placeholder {
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+}
+
+.common-editor .note-placeholder {
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+}
+
+.common-editor .note-editable:focus {
+    background-color: transparent;
+    color: var(--on-surface-variant);
+}
+
+.common-editor .note-statusbar {
+    background-color: transparent;
+}
+.common-editor .note-editor.note-frame .note-statusbar{
+    border-color: transparent;
+    background-color: transparent;
+}
+.common-editor .note-statusbar .note-resizebar {
+    border-color: transparent;
+    background-color: transparent;
+}
+/* =========================================
+    popup : 첨부파일
+   ========================================= */
+.upload-title{
+    font-size: var(--font-size-16);
+}
+
+.image-upload-area {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.image-upload-slot {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--outline-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-upload-label:hover {
+    opacity: 0.7;
+}
+
+.image-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid var(--outline-color);
+}
+
+.image-upload-icon svg {
+    width: 16px;
+    height: 16px;
+    color: var(--on-surface-color);
+}
+
+.image-preview-list {
+    display: contents;
+}
+
+.image-upload-label {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    border: 1px dashed var(--outline-color);
+    background-color: var(--surface-color);
+    order: 999;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background-color: var(--surface-container-high);
+    border: 1px solid var(--outline-color);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-preview-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-preview-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--color-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+.image-preview-remove:hover {
+    background-color:var(--surface-container);
+}
+
+.image-preview-remove svg {
+    width: 10px;
+    height: 10px;
+    fill: var(--color-white);
+}
+
+/* =========================================
+    popup : 베팅첨부
+   ========================================= */
+.qnaBetLayer {
+    height: 80vh;
+}
+.qnaBetLayer .button-area{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: var(--body-layer);
+    padding: 16px 0;
+    z-index: 10;
+    margin: 0;
+    transform: none;
+}
+
+.qnaBetLayer .cont-tab-area .button-area{
+    margin: 0;
+}
+.bet-upload-button{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.bet-attached-item {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface-container-high);
+    border: 1px solid var(--outline-color);
+    cursor: default;
+}
+
+.bet-attached-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.bet-attached-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-white);
+    fill: var(--color-white);
+}
+
+.bet-attached-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--color-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+.bet-attached-remove:hover {
+    background-color:var(--surface-container);
+}
+
+.bet-attached-remove svg {
+    width: 10px;
+    height: 10px;
+    fill: var(--color-white);
+}
+
+.bet-upload-button-btn {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    border: 1px dashed var(--outline-color);
+    background-color: var(--surface-color);
+    order: 999;
+}
+
+.bet-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid var(--outline-color);
+}
+
+.bet-upload-icon svg {
+    width: 16px;
+    height: 16px;
+    color: var(--on-surface-color);
+}
+@media all and (max-width: 767px) {
+    .bet-upload-button {
+        margin-bottom: 16px;
+    }
+}
+
+/* =========================================
+    리플레이 링크 업로드
+   ========================================= */
+.replay-upload-button {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.replay-upload-button-btn {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    border: 1px dashed var(--outline-color);
+    background-color: var(--surface-color);
+    order: 999;
+}
+
+.replay-attached-item {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface-container-high);
+    border: 1px solid var(--outline-color);
+    cursor: default;
+}
+
+.replay-attached-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.replay-attached-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-white);
+    fill: var(--color-white);
+}
+
+.replay-attached-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--color-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+.replay-attached-remove:hover {
+    background-color: var(--surface-container);
+}
+
+.replay-attached-remove svg {
+    width: 10px;
+    height: 10px;
+    fill: var(--color-white);
+}
+
+.popup-betting-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.popup-betting-list{
+    padding: 16px;
+    background: var(--surface-container-high);
+}
+.popup-betting-table-wrap{
+    width: 100%;
+    margin-top: 8px;
+}
+
+.popup-betting-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 8px 0;
+}
+
+.popup-betting-header-left{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.bet-header-status {
+    color: var(--error-color);
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-bold);
+}
+
+.bet-header-datetime{
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+}
+
+.bet-header-link{
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    cursor: pointer;
+}
+
+.bet-header-link .icon{
+    width: 16px;
+    height: 16px;
+    fill: var(--on-surface-color);
+}
+
+.popup-betting-header-right{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.bet-header-summary{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+}
+
+.bet-header-odds{
+    font-weight: var(--font-weight-semibold);
+}
+
+.bet-header-attach-btn{
+    min-width: 96px;
+    height: 46px;
+    line-height: 46px;
+    color: var(--on-surface-variant);
+    border: 1px solid var(--outline-color);
+    font-size: var(--font-size-14);
+}
+
+.popup-betting-table-scroll{
+    width: 100%;
+    max-height: 300px;
+    overflow: hidden;
+}
+
+.popup-betting-table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--surface-container-high);
+}
+
+
+.popup-betting-table th,
+.popup-betting-table td {
+    padding: 16px 4px;
+    font-size: var(--font-size-13);
+    color: var(--on-surface-color);
+    text-align: center;
+    background-color: var(--surface-container);
+    border-bottom: 10px solid var(--surface-container-high);
+    vertical-align: middle;
+}
+.popup-betting-table tbody tr:last-child td{
+    border-bottom: 0;
+}
+.popup-betting-table th{
+    font-weight: var(--font-weight-semibold);
+}
+.bet-flag {
+    width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    margin-right: 6px;
+}
+.bet-flag img{
+    width: 100%;
+    height: 100%;
+}
+
+.bet-league{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.bet-flag{
+    font-size: var(--font-size-12);
+    color: var(--on-surface-variant);
+}
+
+.bet-league-name{
+    font-size: var(--font-size-13);
+    color: var(--on-surface-color);
+}
+
+.bet-datetime{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.popup-betting-table .col-score span{
+    display: inline-block;
+    line-height: 20px;
+    position:relative;
+    font-weight: var(--font-weight-semibold);
+}
+.scroe-colon{
+    color: var(--on-surface-color);
+}
+.bet-score{
+    color: var(--color-primary);
+}
+
+.bet-market {
+    color: var(--on-surface-variant);
+}
+.bet-pick{
+    color: var(--color-primary);
+}
+
+.bet-odds{
+    color: var(--on-surface-color);
+}
+.bet-status{
+    color: var(--error-color);
+}
+.bet-status-lose{
+    color: var(--color-primary);
+}
+
+.bet-status-pending{
+    color: var(--warning-color);
+}
+.popup-betting-select{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.popup-betting-contents{
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0 -32px;
+    padding: 0 32px;
+}
+
+.popup-betting-contents .common-tab{
+    flex-shrink: 0;
+}
+
+.popup-betting-contTab{
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 0;
+}
+
+.popup-betting-contTab .cont-tab-area{
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.popup-betting-contTab .cont-tab-area .popup-betting-list-wrap{
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 100px;
+    margin: 0 -32px;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.popup-betting-contTab .cont-tab-area .popup-betting-list-wrap::-webkit-scrollbar{
+    display: none;
+}
+
+.popup-betting-contTab .cont-tab-area:not(:first-child){
+    display: none;
+}
+/* =========================================
+    popup : 리플레이 첨부 
+   ========================================= */
+.replayLinkLayer {
+    max-width: 600px;
+}
+.popup-replay-link-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.popup-replay-link-input {
+    position: relative;
+    border: 1px solid var(--outline-color);
+    padding: 0 16px;
+    height: 46px;
+    width: calc(100% - 80px);
+}
+.popup-replay-link-input input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+.popup-replay-link-button {
+    width: 80px;
+    height: 46px;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+    background: var(--surface-container-high);
+    text-align: center;
+}
+.popup-replay-link-button button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--on-surface-variant);
+}
+.popup-replay-link-input .inpClear {
+    top: 12px;
+    right: 16px;
+}
+.popup-replay-link-input .icon {
+    fill: var(--on-surface-color);
+}
+/* =========================================
+    popup : 베팅첨부 : 스프츠 테이블 width
+   ========================================= */
+.popup-betting-table .col-league{
+    width: 9%;
+}
+.popup-betting-table .col-league-name{
+    width: 10%;
+}
+
+.popup-betting-table .col-datetime{
+    width: 15%;
+}
+.popup-betting-table .col-match{
+    width: 20%;
+}
+.popup-betting-table .col-score{
+    width: 6%;
+}
+.popup-betting-table .col-market{
+    width: 12%;
+}
+.popup-betting-table .col-pick{
+    width: 15%;
+}
+
+.popup-betting-table .col-odds{
+    width: 5%;
+}
+
+.popup-betting-table .col-result{
+    width: 8%;
+}
+/* =========================================
+    popup : 베팅첨부 : 미니게임 테이블 width
+   ========================================= */
+.popup-betting-table.miniGame .col-league{
+    width: 13%;
+}
+.popup-betting-table.miniGame .col-league-name{
+    width: 13%;
+}
+.popup-betting-table.miniGame .col-datetime{
+    width: 15%;
+}
+.popup-betting-table.miniGame .col-match{
+    width: 28%;
+}
+.popup-betting-table.miniGame .col-pick{
+    width: 7%;
+}
+.popup-betting-table.miniGame .col-market{
+    width: 7%;
+}
+.popup-betting-table.miniGame .col-result{
+    width: 10%;
+}
+
+@media all and (max-width: 767px){
+    .popup-betting-contTab .cont-tab-area .popup-betting-list-wrap{
+        padding-bottom: 90px;
+    }
+
+    .qnaBetLayer .button-area{
+        padding: 16px;
+    }
+
+    .popup-betting-table-scroll{
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        overflow-x: auto;
+    }
+
+    .popup-betting-table{
+        min-width: 900px;
+    }
+
+    .popup-betting-table th,
+    .popup-betting-table td{
+        padding: 10px 8px;
+        font-size: var(--font-size-12);
+    }
+}
+
+.bet-empty-wrap{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 198px 0;
+    gap: 16px;
+    background: var(--surface-container-lowest);
+    fill: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    color: var(--on-surface-color);
+}
+
+/* =========================================
+    datetimepicker 스타일
+   ========================================= */
+.date-pick-search {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 32px 0 16px;
+}
+.date-pick-search.right{
+    justify-content: flex-end;
+}
+.date-pick-search .form-area {
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.date-pick-search .form .select {
+    width: 120px;
+}
+.date-pick-search .filter-search-button{
+    width: 85px;
+}
+.datepicker-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.datepickerWrap {
+    overflow: hidden;
+    position: relative;
+    display: block;
+    width: 138px;
+    padding: 0 40px 0 16px;
+    border: 1px solid var(--outline-color);
+    height: 46px;
+    font-size: var(--font-size-14);
+    background-color: var(--surface-container-lowest);
+    cursor: pointer;
+}
+
+.datepickerWrap input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    font-size: var(--font-size-14);
+    background-color: transparent;
+    color: var(--on-surface-color);
+}
+
+.datepickerWrap input::-webkit-input-placeholder {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+}
+
+.datepickerWrap input:-ms-input-placeholder {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+}
+
+.datepickerWrap input::placeholder {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+}
+
+.datepickerWrap:after {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    right: 15px;
+    top: 14px;
+    width: 15px;
+    height: 15px;
+    vertical-align: top;
+    background-color: var(--on-surface-variant);
+    mask-image: url(../../../images/mypage/icon_calendar.svg);
+    mask-size: cover;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: url(../../../images/mypage/icon_calendar.svg);
+    -webkit-mask-size: cover;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+}
+.date-pick-search.myMoney .form-area{
+    width: 90%;
+}
+.date-pick-search.myMoney .form .select-search{
+    width: 156px;
+}
+.date-pick-search.myMoney .form .select-label{
+    height: 46px;
+    line-height: 46px;
+}
+/* =========================================
+    datetimepicker calendar 스타일 커스텀
+   ========================================= */
+.xdsoft_datetimepicker {
+    background: var(--surface-container-lowest) !important;
+    color: var(--on-surface-color) !important;
+    border: 1px solid var(--outline-color) !important;
+    padding: 0 !important;
+}
+.date-pick-search .select-option-inner{
+    max-height: 160px;
+}
+.xdsoft_datetimepicker .xdsoft_datepicker {
+    margin-left: 0;
+}
+
+.xdsoft_datetimepicker .xdsoft_label {
+    background: var(--surface-container-lowest) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td,
+.xdsoft_datetimepicker .xdsoft_calendar th {
+    color: var(--on-surface-color) !important;
+    background: var(--surface-container-lowest) !important;
+    border: 0 !important;
+    text-align: center;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar th {
+    color: var(--on-surface-variant) !important;
+}
+
+.xdsoft_monthpicker {
+    width: 100%;
+    padding: 0 60px;
+    display: flex;
+    flex-direction: row-reverse;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-container-high) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_prev {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.xdsoft_datetimepicker .xdsoft_next {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.xdsoft_datetimepicker .xdsoft_today_button {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_year {
+    width: 52px;
+    background: var(--surface-container-high) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_month {
+    width: auto;
+    text-align: center;
+    background: var(--surface-container-high) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_default,
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current,
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current {
+    background: var(--surface-container-lowest) !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td:hover,
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div:hover {
+    background: var(--color-primary) !important;
+    box-shadow: none !important;
+    color: var(--on-primary-container-color) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current {
+    background: var(--color-primary) !important;
+    color: #222 !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_today {
+    background: var(--color-primary) !important;
+    color: var(--on-primary-container-color) !important;
+}
+
+/* 중간 크기 데스크톱 */
+@media all and (min-width: 1200px) and (max-width: 1480px){
+    .date-pick-search .form-area{
+        gap: 8px;
+    }
+    .date-pick-search .form .select{
+        width: 90px;
+    }
+    .form .select .select-box label{
+        left: 8px;
+        font-size: var(--font-size-12);
+    }
+    .date-pick-search .filter-search-button{
+        width:70px;
+    }
+    .datepickerWrap{
+        width: 110px;
+        padding:0 30px 0 8px;
+        font-size: var(--font-size-12);
+    }
+    .datepickerWrap input{
+        font-size: var(--font-size-12);
+    }
+    .datepicker-area .tt {
+        font-size: var(--font-size-12);
+    }
+    .date-pick-search .form .select .select-box .select-arrow{
+        right: 8px;
+    }
+    .datepickerWrap:after{
+        right: 8px;
+    }
+
+    .date-pick-search {
+        align-items: flex-end;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        margin: 16px 0 8px;
+    }
+
+    .date-pick-search .form-area {
+        gap: 8px;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .date-pick-search.right .form-area{
+        justify-content: center;
+    }
+}
+
+/* 모바일 (767px 이하) */
+@media all and (max-width: 767px){
+    .date-pick-search .filter-search-button{
+        width: 70px;
+        height:46px;
+    }
+    .date-pick-search .filter-search-button.filterDelAll{
+        width:100%;
+    }
+    .date-pick-search .form-area{
+        flex-direction: column;
+    }
+    .datepicker-area{
+        width:100%;
+        justify-content: space-between;
+    }
+    .datepickerWrap{
+        width: 40%;
+        padding: 0 30px 0 8px;
+    }
+    .date-pick-search .form {
+        width:100%;
+        margin-top: 16px;
+    }
+    .date-pick-search .form .select{
+        width: 100%;
+    }
+    .date-pick-search.myMoney .form-area {
+        width: 100%;
+    }
+    .date-pick-search.myMoney .form .select-search{
+        width: 100%;
+    }
+    .date-pick-search.myMoney .form .select-label{
+        font-size: var(--font-size-12);
+    }
+}
+/* =========================================
+    empty td 스타일
+   ========================================= */
+.board-list .empty-td {
+    width: 100% !important;
+    height: auto !important;
+    padding: 150px 0 !important;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    line-height: 1.5;
+    background: var(--surface-container-lowest) !important;
+}
+.board-list .empty-td .icon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+    board boardMessage
+   ========================================= */
+.board-list.boardMessage td{
+    padding: 0 4px;
+}
+.board-list.boardMessage th:nth-child(1),
+.board-list.boardMessage td:nth-child(1){
+    width: 35%;
+}
+.board-list.boardMessage th:nth-child(3),
+.board-list.boardMessage td:nth-child(3){
+    width: 15%;
+}
+.board-list.boardMessage th:nth-child(2){
+    width: auto;
+}
+.board-list.boardMessage td:nth-child(2){
+    width: 0;
+    min-width: 0;
+}
+
+/* =========================================
+    board boardPoint
+   ========================================= */
+.board-list.boardPoint th:nth-child(1),
+.board-list.boardPoint td:nth-child(1){
+    width: 28%;
+}
+.board-list.boardPoint th:nth-child(2),
+.board-list.boardPoint td:nth-child(2){
+    width: 22%;
+}
+.board-list.boardPoint th:nth-child(3),
+.board-list.boardPoint td:nth-child(3){
+    width: 20%;
+}
+.board-list.boardPoint th:nth-child(4),
+.board-list.boardPoint td:nth-child(4){
+    width: 20%;
+}
+.board-list.boardPoint th:nth-child(5),
+.board-list.boardPoint td:nth-child(5){
+    width: 10%;
+}
+
+/* =========================================
+    board boardPoint
+   ========================================= */
+.board-list.boardBetting th:nth-child(1),
+.board-list.boardBetting td:nth-child(1){
+    width: 30%;
+}
+.board-list.boardBetting th:nth-child(2),
+.board-list.boardBetting td:nth-child(2){
+    width: 25%;
+}
+.board-list.boardBetting th:nth-child(3),
+.board-list.boardBetting td:nth-child(3){
+    width: 25%;
+}
+.board-list.boardBetting th:nth-child(4),
+.board-list.boardBetting td:nth-child(4) {
+    width: 20%;
+}

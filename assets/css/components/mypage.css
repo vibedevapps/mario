@@ -1,0 +1,837 @@
+/* =========================================
+    my page
+   ========================================= */
+.default-tab-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.default-contents-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.default-contents-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+.default-contents-inner {
+    width: 100%;
+    padding: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.default-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.default-col {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 50%;
+}
+.default-title {
+    color: var(--on-surface-color);
+    font-size: var(--font-size-30);
+}
+.default-sub-title {
+    color: var(--on-surface-color);
+    font-size: var(--font-size-18);
+}
+
+/* =========================================
+    모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .default-title {
+        font-size: var(--font-size-20);
+    }
+}
+
+/* =========================================
+    deposit
+   ========================================= */
+.deposit-form {
+    display: flex;
+    gap: 32px;
+    flex-direction: column;
+    flex: 1 0 0;
+    background: var(--surface-container-lowest);
+    padding: 32px;
+}
+
+.deposit-tab {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.deposit-tab .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    gap: 4px;
+    color: var(--on-surface-color);
+    fill: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    background: var(--surface-container-high);
+    border: 1px solid var(--surface-container-high);
+}
+
+.deposit-tab .btn.active {
+    border: 1px solid var(--color-primary);
+}
+/* =========================================
+    transaction box
+   ========================================= */
+.transaction-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.transaction-box .money {
+    display: flex;
+    height: 50px;
+}
+
+.transaction-box .money .amount-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--outline-color);
+    padding: 0 16px;
+}
+
+.transaction-box .money .amount-box .krw {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    display: block;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-16);
+    margin-right: 8px;
+    outline: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.transaction-box .money .amount-box .inpClear {
+    right: 16px;
+    top: 13px;
+}
+
+.transaction-box .fast-cash {
+    background: var(--surface-container-lowest);
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: -15px;
+}
+
+.transaction-box .fast-cash > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 46px;
+    line-height: 46px;
+    background-color: var(--surface-container-high);
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.transaction-box .fast-cash > div:hover {
+    background-color: var(--surface-container);
+}
+/* =========================================
+    transaction box 모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .transaction-box .money .amount-box .krw::placeholder {
+        font-size: var(--font-size-14);
+    }
+}
+
+/* =========================================
+    입금 보너스 선택
+   ========================================= */
+.bonus-list {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-container-lowest);
+    overflow: hidden;
+    gap: 1px;
+}
+
+.bonus-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+    background: var(--surface-container);
+    border: 1px solid var(--surface-container);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.bonus-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bonus-img-wrap {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-container-high);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.bonus-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.bonus-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.bonus-title {
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+}
+
+.bonus-desc {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    line-height: 1.4;
+}
+.bonus-item.active {
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+.bonus-item.active .bonus-text .bonus-title {
+    color: var(--color-primary);
+}
+.bonus-item.active .bonus-text .bonus-desc {
+    color: var(--color-primary);
+}
+
+/* =========================================
+    입금 안내
+   ========================================= */
+.deposit-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.deposit-guide h5 {
+    color: var(--on-surface-color);
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-semibold);
+    margin: 30px 0 0;
+    line-height: 1.4;
+}
+
+.deposit-guide h5:first-child {
+    margin: 0;
+}
+
+.deposit-guide ol,
+.deposit-guide ul {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deposit-guide ol {
+    counter-reset: list-counter;
+    padding-left: 0;
+    list-style: none;
+}
+
+.deposit-guide li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-basic);
+    line-height: 1.1;
+}
+
+.deposit-guide ul li:before {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 4px;
+    height: 4px;
+    border-radius: 100%;
+    background-color: var(--on-surface-variant);
+}
+
+.deposit-guide ol li {
+    counter-increment: list-counter;
+}
+
+.deposit-guide ol li:before {
+    content: counter(list-counter) '.';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-basic);
+}
+
+.deposit-guide li p {
+    margin: 0;
+}
+
+.deposit-form .button-area {
+    margin: 0;
+}
+
+/* =========================================
+    입금 내역
+   ========================================= */
+.deposit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 32px;
+    background: var(--surface-container-lowest);
+}
+
+/* =========================================
+    입금 내역 모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .default-row {
+        flex-direction: column;
+    }
+
+    .default-col {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+    }
+
+    .deposit-form {
+        padding: 16px;
+        gap: 16px;
+        flex: none;
+    }
+
+    .deposit-list {
+        padding: 16px;
+    }
+
+    .date-pick-search {
+        margin: 16px 0 8px;
+        flex-direction: column;
+    }
+
+    .date-pick-search .form-area {
+        width: 100%;
+        gap: 16px;
+    }
+
+    .date-pick-search .form + .form {
+        margin-top: -5px;
+    }
+}
+
+/* =========================================
+    테더 입금
+   ========================================= */
+.crypto-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-container);
+    height: 46px;
+    padding: 0 16px;
+    font-size: var(--font-size-14);
+}
+
+.crypto-price {
+    color: var(--color-primary);
+}
+
+.crypto-address {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.crypto-address input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    background: transparent;
+    border: 1px solid var(--outline-color);
+    font-size: var(--font-size-16);
+}
+
+.crypto-address .noti {
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+}
+
+.amount-box {
+    padding: 0 16px;
+    height: 46px;
+    border: 1px solid var(--outline-color);
+    font-size: var(--font-size-16);
+}
+
+.amount-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-16);
+}
+
+.amount-usdt {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 46px;
+    background: var(--surface-container);
+    color: var(--color-primary);
+    font-size: var(--font-size-16);
+}
+
+.default-row.crypto {
+    margin-top: 16px;
+}
+
+.crypto .default-col {
+    gap: 16px;
+}
+.withdraw-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 46px;
+    padding: 0 16px;
+    font-size: var(--font-size-14);
+    background: var(--surface-container);
+}
+.withdraw-info .error {
+    color: var(--error-color);
+}
+
+/* =========================================
+    테더 입금 모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .crypto .default-col + .default-col {
+        margin-top: 16px;
+    }
+}
+
+/* =========================================
+    출금 신청
+   ========================================= */
+.rolling-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.amount-value {
+    width: 100%;
+    padding: 0 16px;
+    height: 46px;
+    line-height: 46px;
+    font-size: var(--font-size-16);
+    background: var(--surface-container);
+    color: var(--on-surface-color);
+}
+
+/* =========================================
+    롤링 정보
+   ========================================= */
+.rolling-info {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-container-high);
+    overflow: hidden;
+}
+
+.rolling-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+}
+
+.rolling-status {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-16);
+}
+
+.rolling-status .icon {
+    fill: var(--on-surface-variant);
+    flex-shrink: 0;
+}
+
+.rolling-desc {
+    margin: 0;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+
+.rolling-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+}
+
+.rolling-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface-container);
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+}
+
+.rolling-item-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rolling-item-icon .icon {
+    fill: var(--on-surface-variant);
+    width: 19px;
+    height: 19px;
+}
+
+.rolling-item-label {
+    width: 15%;
+}
+
+.rolling-item-desc {
+    width: 85%;
+}
+
+.rolling-notice {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 22px 16px;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-12);
+    line-height: 1.4;
+}
+
+.rolling-notice .icon {
+    fill: var(--on-surface-variant);
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+}
+
+/* =========================================
+    롤링 정보 모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .rolling-status {
+        font-size: var(--font-size-12);
+    }
+
+    .rolling-desc {
+        font-size: var(--font-size-12);
+    }
+
+    .rolling-list {
+        padding: 0 8px;
+    }
+
+    .rolling-item {
+        font-size: var(--font-size-12);
+        gap: 4px;
+    }
+}
+
+/* =========================================
+    내정보
+   ========================================= */
+.default-my-info {
+    width: 100%;
+    padding: 32px;
+    background: var(--surface-container-lowest);
+}
+
+.my-info-wrap {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 8px;
+    margin-top: 32px;
+    align-items: stretch;
+}
+
+.my-info-wrap .tt {
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+    margin-bottom: 16px;
+}
+
+.my-info-wrap .user-point {
+    color: var(--color-primary);
+    font-size: var(--font-size-30);
+}
+
+.my-cont {
+    padding: 32px;
+    background: var(--surface-container-high);
+    flex: 1;
+}
+
+.my-info-inner {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-container-lowest);
+    gap: 2px;
+    align-self: stretch;
+}
+
+.my-info-dl {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin-top: 30px;
+    gap: 16px;
+}
+
+.my-info-item {
+    display: flex;
+    flex-wrap: wrap;
+    width: 50%;
+    line-height: 2;
+}
+
+.my-info-item dt {
+    width: 30%;
+    color: var(--on-surface-variant);
+    font-size: var(--font-size-14);
+}
+
+.my-info-item dd {
+    width: 70%;
+    padding-left: 4px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+}
+
+.my-info-money-row {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.my-info-money-row .my-info-money-item {
+    width: 50%;
+}
+
+.my-info-button {
+    display: flex;
+}
+
+.my-info-button.btn-3 {
+    flex-direction: row;
+    gap: 1px;
+}
+
+.my-info-button .btn {
+    width: 100%;
+    background: var(--surface-container-high);
+    color: var(--on-surface-color);
+    display: block;
+    height: 46px;
+    text-align: center;
+    font-size: var(--font-size-14);
+    line-height: 46px;
+}
+
+.user-info-num {
+    font-size: var(--font-size-30);
+}
+
+.m-default-my-info {
+    display: none;
+}
+
+/* =========================================
+    내정보 모바일 (767px 이하)
+   ========================================= */
+@media all and (max-width: 767px) {
+    .default-my-info {
+        display: none;
+    }
+
+    .my-info-wrap {
+        flex-direction: column;
+    }
+
+    .my-info-inner {
+        width: 100%;
+    }
+
+    .m-default-my-info {
+        display: block;
+    }
+
+    .m-my-info-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .m-my-info-cont {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface-container-lowest);
+        padding: 32px 16px;
+    }
+
+    .m-my-info-cont .tt {
+        text-align: center;
+        color: var(--on-surface-variant);
+        font-size: var(--font-size-14);
+    }
+
+    .m-my-info-cont .user-point {
+        margin-bottom: 16px;
+        text-align: center;
+        color: var(--color-primary);
+        font-size: var(--font-size-30);
+    }
+
+    .m-my-info-button .btn {
+        width: 100%;
+        background: var(--surface-container-high);
+        color: var(--on-surface-variant);
+        display: block;
+        height: 46px;
+        text-align: center;
+        font-size: var(--font-size-14);
+        line-height: 46px;
+    }
+
+    .m-my-info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .m-my-info-list-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        background: var(--surface-container-high);
+        color: var(--on-surface-color);
+        font-size: var(--font-size-14);
+    }
+
+    .m-my-info-list-item .tt {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .m-my-info-list-item .tt .icon {
+        fill: var(--on-surface-color);
+    }
+
+    .m-my-info-list-item .price {
+        color: var(--color-primary);
+    }
+
+    .m-my-info-list-item .st {
+        color: var(--on-surface-variant);
+    }
+}
+
+/* =========================================
+    Toastify 성공 메시지
+   ========================================= */
+.toast-success .toast-icon svg {
+    color: #3AC92A;
+    fill: #3AC92A;
+}
+
+.toast-success .toast-icon svg use {
+    color: #3AC92A;
+    fill: #3AC92A;
+}
+
+.toast-success .toast-progress-bar {
+    background: #3AC92A;
+}

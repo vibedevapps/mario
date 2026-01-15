@@ -1,0 +1,377 @@
+/* =========================================
+    game page
+   ========================================= */
+
+/* =========================================
+    컨텐츠 래퍼
+   ========================================= */
+.game-contents-wrap {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    padding-bottom: 50px;
+}
+
+.game-contents-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+    검색
+   ========================================= */
+.game-search {
+    width: 100%;
+    height: 46px;
+    margin-bottom: 8px;
+    margin-top: 16px;
+}
+
+.game-search-form {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-search-input {
+    position: relative;
+    display: block;
+    width: calc(100% - 100px);
+    height: 44px;
+    border: 1px solid var(--outline-color);
+}
+
+.game-search-input .icon-sch {
+    position: absolute;
+    left: 16px;
+    top: 11px;
+    fill: var(--on-surface-variant);
+}
+
+.game-search-input input {
+    width: 100%;
+    height: 42px;
+    background: transparent;
+    border: 0;
+    padding: 0 16px 0 44px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-16);
+    line-height: 42px;
+}
+
+.game-search-input .inpClear {
+    right: 16px;
+    top: 11px;
+}
+
+.game-search-button {
+    width: 100px;
+    height: 100%;
+    background: var(--on-button-bg);
+    text-align: center;
+    color: var(--on-primary-container-color);
+    fill: var(--on-primary-container-color);
+    font-size: var(--font-size-16);
+}
+
+/* =========================================
+    게임 래퍼
+   ========================================= */
+.game-wrap {
+    width: 100%;
+    padding: 8px 0;
+}
+
+.game-wrap-inner {
+    width: 100%;
+}
+
+/* =========================================
+    게임 리스트
+   ========================================= */
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.game-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 0;
+    background: var(--surface-container-lowest);
+    font-size: var(--font-size-14);
+    fill: var(--on-surface-color);
+    text-align: center;
+}
+
+.game-list-empty p {
+    margin-top: 16px;
+}
+
+/* =========================================
+    게임 카드 아이템
+   ========================================= */
+.game-card-item {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+.card-item {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 25%;
+    cursor: pointer;
+}
+
+.card-item-cont {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+}
+
+.card-item-asset {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+.card-item-asset img {
+    position: absolute;
+    width: 100%;
+    transition: transform 0.5s ease-out;
+}
+
+.card-item-asset img:nth-child(1) {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-item-asset:hover img:nth-child(1) {
+    transform: scale(1.05) translateZ(10px);
+}
+
+.card-item-asset img:nth-child(2) {
+    z-index: 2;
+    object-fit: contain;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 60%;
+}
+
+.card-item-asset:hover img:nth-child(2) {
+    transform: translateX(-50%) scale(1.05) translateZ(10px);
+}
+
+.card-item-asset img:nth-child(3) {
+    z-index: 3;
+    object-fit: contain;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.card-item-asset:hover img:nth-child(3) {
+    transform: translateX(-50%) translateY(5px) scale(1.05) translateZ(-10px);
+}
+
+.card-item-cont > button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 4px;
+    z-index: 10;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+}
+
+.card-item-cont > button:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.star-btn .icon {
+    fill: var(--color-white);
+    width: 19px;
+    height: 19px;
+    transition: fill 0.5s ease-in-out;
+}
+
+.star-btn.save .icon {
+    fill: var(--color-secondary);
+}
+
+.card-item-text {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    height: 50%;
+    z-index: 100;
+    background: linear-gradient(rgba(0, 0, 0, 0) 10%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0.95) 45%, rgb(0, 0, 0) 80%, rgb(0, 0, 0) 100%);
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: end;
+    justify-content: flex-end;
+    overflow: hidden;
+    text-align: center;
+    word-break: keep-all;
+    white-space: pre-wrap;
+    padding: 0 0 26px;
+    flex-shrink: 0;
+}
+
+.card-item-comp {
+    color: var(--color-white);
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.card-item-more {
+    color: var(--color-white);
+    font-size: var(--font-size-12);
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0.9;
+}
+
+/* =========================================
+    최근게임, 즐겨찾기
+   ========================================= */
+.game-row-wrap {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+}
+
+.game-recent-wrap {
+    flex: 1;
+}
+
+.game-favorite-wrap {
+    flex: 1;
+}
+
+.game-row-wrap-title {
+    font-size: var(--font-size-18);
+    margin-bottom: 16px;
+}
+
+.game-row-wrap .card-item-cont > button {
+    width: 25px;
+    height: 25px;
+    right: 4px;
+    top: 4px;
+}
+
+.game-row-wrap .star-btn .icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+    미디어 쿼리
+   ========================================= */
+/* 중간 크기 데스크톱 */
+@media all and (min-width: 1200px) and (max-width: 1350px) {
+    .game-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 태블릿 + 작은 노트북: 768px ~ 1199px */
+@media all and (min-width: 768px) and (max-width: 1199px) {
+    .game-list {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .card-item-comp {
+        font-size: var(--font-size-16);
+    }
+}
+
+/* 모바일: 767px 이하 */
+@media all and (max-width: 767px) {
+    .gamePage .dashboard-inner {
+        gap: 0;
+    }
+
+    .gnb-notice-flow {
+        display: none !important;
+    }
+
+    .left-cont-menu {
+        display: none;
+    }
+
+    .game-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-item-comp {
+        font-size: var(--font-size-16);
+    }
+
+    .game-row-wrap {
+        flex-direction: column;
+    }
+
+    .game-row-wrap .card-item-cont > button {
+        width: 32px;
+        height: 32px;
+        right: 8px;
+        top: 8px;
+    }
+
+    .game-row-wrap .star-btn .icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .game-search-form {
+        gap: 8px;
+    }
+
+    .game-search-button {
+        font-size: var(--font-size-14);
+    }
+
+    .game-search-input input {
+        font-size: var(--font-size-14);
+    }
+}

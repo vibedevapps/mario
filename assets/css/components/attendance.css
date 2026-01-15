@@ -1,0 +1,320 @@
+.default-contents-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.default-contents-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+.default-contents-inner {
+    width: 100%;
+    padding: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.default-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.default-col {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 50%;
+    align-self: stretch;
+    height: 100%;
+}
+
+/* =========================================
+    출석부
+   ========================================= */
+.attendance-form {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    flex: 1 0 0;
+    align-self: stretch;
+    height: 100%;
+}
+
+.attendance-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    padding: 22px 32px;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+    background: var(--surface-container-lowest);
+}
+
+.attendance {
+    color: var(--on-surface-color);
+}
+
+.non-attendance {
+    color: var(--error-color);
+}
+
+.attendance-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 32px;
+    background: var(--surface-container-lowest);
+    flex: 1 0 0;
+}
+
+.attendance-guide h5 {
+    color: var(--on-surface-color);
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-semibold);
+    margin: 30px 0 0;
+    line-height: 1.4;
+}
+
+.attendance-guide h5:first-child {
+    margin: 0;
+}
+
+.attendance-guide ul {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attendance-guide li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--on-surface-color);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-basic);
+    line-height: 1.1;
+}
+
+.attendance-guide ul li:before {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 4px;
+    height: 4px;
+    border-radius: 100%;
+    background-color: var(--on-surface-variant);
+}
+/* 모바일 (767px 이하) */
+@media all and (max-width: 767px){
+    .default-row{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .default-col{
+        width:100%;
+        max-width: 100%;
+        flex: none;
+        height: auto;
+        align-self: auto;
+    }
+    .attendance-form{
+        height: auto;
+        align-self: auto;
+        flex: none;
+    }
+    .attendance-calendar{
+        padding: 16px;
+        flex: none;
+        height: auto;
+    }
+    .attendance-guide{
+        flex: none;
+    }
+    .sec-cal{
+        flex: none;
+    }
+}
+/* =========================================
+    달력
+   ========================================= */
+.attendance-calendar {
+    padding: 22px 32px;
+    background: var(--surface-container-lowest);
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    height: 100%;
+}
+
+.sec-cal {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    flex: 1 0 0;
+}
+
+.sec-cal .cal-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sec-cal .cal-nav .year-month {
+    font-size: var(--font-size-18);
+}
+
+.sec-cal .cal-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1px;
+}
+
+.sec-cal .cal-nav .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: var(--surface-container-high);
+}
+
+.sec-cal .cal-nav .go-prev,
+.sec-cal .cal-nav .go-next {
+    fill: var(--on-surface-color);
+}
+
+.sec-cal .cal-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sec-cal .cal-wrap .days {
+    display: flex;
+    gap: 1px;
+}
+
+.sec-cal .cal-wrap .day {
+    position: relative;
+    width: calc(100% / 7);
+    padding: 12px;
+    background-color: var(--surface-container);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: var(--font-size-14);
+    color: var(--on-surface-variant);
+    cursor: pointer;
+}
+
+.sec-cal .cal-wrap .dates {
+    display: flex;
+    flex-flow: wrap;
+    gap: 1px;
+}
+
+.sec-cal .cal-wrap .dates .day {
+    width: calc((100% - 6px) / 7);
+    padding: 0 16px;
+    height: 46px;
+    line-height: 46px;
+    color: var(--on-surface-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: var(--surface-container);
+}
+
+.sec-cal .cal-wrap .dates .day.current {
+    color: #fff;
+}
+
+.sec-cal .cal-wrap .dates .day.current.today {
+    background-color: var(--surface-container-high);
+}
+
+.sec-cal .cal-wrap .dates .day.current.today span {
+    z-index: 1;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.sec-cal .cal-wrap .dates .day.current:hover span {
+    z-index: 1;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sec-cal .cal-wrap .day.disable {
+    color: #ddd;
+    cursor: default;
+}
+
+.sec-cal .cal-wrap .dates .day.disable:hover {
+    color: #ddd;
+}
+
+.sec-cal .cal-wrap .dates .day.disable:hover:after {
+    display: none;
+}
+/* 중간 크기 데스크톱 */
+@media all and (min-width: 1400px) and (max-width: 1675px){
+    .sec-cal .cal-wrap .dates .day {
+        padding: 0 8px;
+    }
+}
+/* 중간 크기 데스크톱 */
+@media all and (min-width: 1200px) and (max-width: 1400px){
+    .sec-cal .cal-wrap .dates .day {
+        padding: 0;
+    }
+}
+/* 태블릿 + 작은 노트북: 768px ~ 1199px */
+@media all and (min-width: 768px) and (max-width: 1199px){
+    .sec-cal .cal-wrap .dates .day {
+        padding: 0;
+    }
+}
+@media screen and (max-width: 767px) {
+    .sec-cal{
+        gap: 16px;
+    }
+    .sec-cal .cal-nav .year-month {
+        font-size: var(--font-size-20);
+    }
+
+    .sec-cal .cal-wrap .dates .day{
+        padding: 0;
+        font-size: var(--font-size-14);
+    }
+    .sec-cal .cal-wrap .dates .day span {
+        font-size: var(--font-size-14);
+    }
+    .sec-cal .cal-wrap .dates .day {
+        position: relative;
+    }
+    .sec-cal .cal-wrap{
+        gap: 2px;
+    }
+}
