@@ -246,6 +246,11 @@ function adjustPopupHeightInternal($popup, skipVisibility) {
     // skipVisibility가 undefined이면 false로 처리
     skipVisibility = skipVisibility === true;
     
+    // 슬라이드 전환 중(skipVisibility=true)에는 높이 조정을 완전히 스킵 (흔들림 방지)
+    if (skipVisibility) {
+        return;
+    }
+    
     var $popupInner = $popup.find('.popup-inner');
     var $bodyInner = $popup.find('.body-inner');
     
@@ -255,92 +260,66 @@ function adjustPopupHeightInternal($popup, skipVisibility) {
     var windowHeight = $(window).innerHeight();
     var maxHeight = windowHeight * 0.9; // 화면의 90%로 제한
     
-    // 높이 측정 중에는 팝업을 숨겨서 깜빡임 방지 (visibility: hidden 사용하여 레이아웃은 유지)
-    // 단, 슬라이드 전환 중(skipVisibility=true)에는 숨기지 않음
-    var originalVisibility = $popup.css('visibility');
-    var originalTransition = $popup.css('transition');
+    // 현재 위치와 높이 저장
     var currentLeft = $popup.css('left');
     var currentTop = $popup.css('top');
+    var currentHeight = $popup.outerHeight();
     
-    // transition과 visibility를 먼저 설정하여 움직임 방지
-    // 슬라이드 전환 중이 아닐 때만 visibility를 숨김
-    // originalVisibility가 빈 문자열이거나 'hidden'이면 'visible'로 설정
-    var baseVisibility = (originalVisibility && originalVisibility !== 'hidden') ? originalVisibility : 'visible';
-    var visibilityStyle = skipVisibility ? baseVisibility : 'hidden';
+    // 높이 측정을 위해 클론 생성 (visibility 변경 없이 측정)
+    var $clone = $popup.clone();
+    $clone.css({
+        'position': 'absolute',
+        'visibility': 'hidden',
+        'height': 'auto',
+        'max-height': 'none',
+        'left': '-9999px',
+        'top': '-9999px'
+    });
+    $clone.find('.popup-inner').css({ 'height': 'auto' });
+    $clone.find('.body-inner').css({ 'height': 'auto', 'overflow': 'visible' });
+    $('body').append($clone);
     
+    // 클론에서 높이 측정
+    var contentHeight = $clone.outerHeight();
+    $clone.remove();
+    
+    // 최대 높이와 비교하여 적절한 높이 설정
+    var finalHeight = Math.min(contentHeight, maxHeight);
+    
+    // 중앙 정렬 위치 계산
+    var windowWidth = $(window).width();
+    var scrollLeft = $(window).scrollLeft();
+    var scrollTop = $(window).scrollTop();
+    var popupWidth = $popup.outerWidth();
+    var leftPos = scrollLeft + (windowWidth - popupWidth) / 2;
+    var topPos = scrollTop + (windowHeight - finalHeight) / 2;
+    
+    // 빠른 transition으로 높이와 위치 변경
     $popup.css({
-        'visibility': visibilityStyle,
-        'transition': 'none',
-        'left': currentLeft, // 현재 위치 유지
-        'top': currentTop
+        'transition': 'height 0.05s ease, top 0.05s ease',
+        'height': finalHeight + 'px',
+        'max-height': maxHeight + 'px',
+        'left': leftPos + 'px',
+        'top': topPos + 'px'
     });
     
-    // 먼저 높이 제한을 제거하고 컨텐츠 높이 측정
-    $popup.css({
-        'height': 'auto',
-        'max-height': 'none'
-    });
-    
-    $popupInner.css({
-        'height': 'auto',
+    $popupInner.css({ 
+        'height': '100%',
         'display': 'flex',
         'flex-direction': 'column'
     });
     
-    $bodyInner.css({
-        'height': 'auto',
-        'overflow': 'visible'
+    $bodyInner.css({ 
+        'height': '100%',
+        'min-height': 0,
+        'overflow-y': finalHeight < contentHeight ? 'auto' : 'hidden',
+        'overflow-x': 'hidden'
     });
     
-    // DOM 업데이트 완료를 기다린 후 높이 측정 및 위치 계산
-    requestAnimationFrame(function() {
-        requestAnimationFrame(function() {
-            // 컨텐츠의 실제 높이 측정
-            var contentHeight = $popup.outerHeight();
-            
-            // 최대 높이와 비교하여 적절한 높이 설정
-            var finalHeight = Math.min(contentHeight, maxHeight);
-            
-            // 중앙 정렬 위치 계산
-            var windowWidth = $(window).width();
-            var windowHeight = $(window).height();
-            var scrollLeft = $(window).scrollLeft();
-            var scrollTop = $(window).scrollTop();
-            var popupWidth = $popup.outerWidth();
-            var leftPos = scrollLeft + (windowWidth - popupWidth) / 2;
-            var topPos = scrollTop + (windowHeight - finalHeight) / 2;
-            
-            // 높이와 위치를 한 번에 설정 (깜빡임 완전 방지)
-            // 슬라이드 전환 중이면 visibility는 그대로 유지, 아니면 visible로 복원
-            var finalVisibility = skipVisibility ? visibilityStyle : 'visible';
-            $popup.css({
-                'height': finalHeight + 'px',
-                'max-height': maxHeight + 'px',
-                'left': leftPos + 'px',
-                'top': topPos + 'px',
-                'visibility': finalVisibility,
-                'transition': originalTransition || '' // transition 복원
-            });
-            
-            // popup-inner를 100% 높이로 설정
-            $popupInner.css({ 
-                'height': '100%',
-                'display': 'flex',
-                'flex-direction': 'column'
-            });
-            
-            // body-inner는 항상 스크롤 가능하도록 설정
-            $bodyInner.css({ 
-                'height': '100%',
-                'min-height': 0,
-                'overflow-y': finalHeight < contentHeight ? 'auto' : 'hidden',
-                'overflow-x': 'hidden'
-            });
-            
-            // 스크롤을 맨 위로 초기화
-            $bodyInner.scrollTop(0);
-        });
-    });
+    // transition 완료 후 transition 제거
+    setTimeout(function() {
+        $popup.css('transition', '');
+    }, 60);
 }
 
 // 팝업 중앙 정렬 함수
@@ -612,7 +591,7 @@ function initBoardSlideForPopup($popup) {
         }
     }
     
-    // 슬라이드 이동 함수
+    // 슬라이드 이동 함수 (깜빡거림 방지: 순차적 전환)
     function goToSlide(index) {
         if (index < 0 || index >= slideData.totalItems || slideData.isAnimating) return;
         if (index === slideData.currentIndex) return;
@@ -621,22 +600,7 @@ function initBoardSlideForPopup($popup) {
         var $currentItem = $items.eq(slideData.currentIndex);
         var $nextItem = $items.eq(index);
         
-        // 현재 아이템 숨기기
-        $currentItem.removeClass('active').fadeOut(300, function() {
-            $(this).hide();
-        });
-        
-        // 다음 아이템 표시
-        $nextItem.hide().fadeIn(300, function() {
-            $(this).addClass('active');
-            slideData.isAnimating = false;
-            
-            // 슬라이드 전환 후 높이 재조정 (이미지 로드 대기)
-            if ($popup.hasClass('view') && $popup.hasClass('boardHeightResize')) {
-                adjustHeightAfterContentLoad($popup, $nextItem);
-            }
-        });
-        
+        // 버튼 상태 먼저 업데이트
         slideData.currentIndex = index;
         updateButtonStates();
         
@@ -645,6 +609,24 @@ function initBoardSlideForPopup($popup) {
         if ($detailWrap.length) {
             $detailWrap.scrollTop(0);
         }
+        
+        // 순차적 전환: 현재 아이템이 완전히 숨겨진 후 다음 아이템 표시
+        $currentItem.removeClass('active').fadeOut(100, function() {
+            // 다음 아이템 표시
+            $nextItem.fadeIn(100, function() {
+                $(this).addClass('active');
+                slideData.isAnimating = false;
+                
+                // 슬라이드 전환 완료 후 높이 재조정
+                if ($popup.hasClass('view') && $popup.hasClass('boardHeightResize')) {
+                    setTimeout(function() {
+                        if ($popup.hasClass('view')) {
+                            queuePopupHeightAdjustWithFlag($popup, false);
+                        }
+                    }, 100);
+                }
+            });
+        });
     }
     
     // 버튼 상태 업데이트
